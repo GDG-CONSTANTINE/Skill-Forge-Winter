@@ -14,28 +14,48 @@ export const useWorkshopState = create<WorkshopState>((set, get) => ({
   isLoading: false,
   setWorkshopsCount: (counts) => set({ workshopsCount: counts }),
   joinWorkshop: (workshopId) =>
-    set((state) => ({
-      workshopsCount: state.workshopsCount.map((count) =>
-        count.workshopId === workshopId
-          ? { ...count, count: count.count + 1 }
-          : count
-      ),
-    })),
+    set((state) => {
+      const alreadyTracked = state.workshopsCount.some(
+        (count) => count.workshopId === workshopId
+      );
+
+      if (!alreadyTracked) {
+        return {
+          workshopsCount: [
+            ...state.workshopsCount,
+            {
+              workshopId,
+              count: 1,
+            },
+          ],
+        };
+      }
+
+      return {
+        workshopsCount: state.workshopsCount.map((count) =>
+          count.workshopId === workshopId
+            ? { ...count, count: count.count + 1 }
+            : count
+        ),
+      };
+    }),
   fetchWorkshopsCount: async () => {
     const { setWorkshopsCount } = get();
     set({ isLoading: true });
 
     try {
-      // i Know i should make a new route for this but next time clear up what you guys need don't surprise me at night
       const response = await fetch("/api/register", {
         method: "GET",
       });
 
-      if (!response.ok) throw new Error("Fetch failed");
+      if (!response.ok) {
+        throw new Error("Failed to fetch workshop registrations");
+      }
+
       const counts = await response.json();
-      setWorkshopsCount(counts.data); // Updates store
+      setWorkshopsCount(counts.data ?? []);
     } catch (error) {
-      console.error("Fetch error:", error);
+      console.error("Workshop count fetch error:", error);
     } finally {
       set({ isLoading: false });
     }

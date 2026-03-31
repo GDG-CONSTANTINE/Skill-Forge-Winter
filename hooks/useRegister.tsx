@@ -1,5 +1,5 @@
-import { FormValues } from "@/components/join-session/form"
-import { useMutation } from "@tanstack/react-query"
+import { FormValues } from "@/components/join-session/form";
+import { useMutation } from "@tanstack/react-query";
 
 function useRegister() {
   return useMutation({
@@ -10,14 +10,25 @@ function useRegister() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
-      })
+      });
+
       if (!response.ok) {
-        throw new Error("Registration failed")
+        let message = "Registration failed";
+        try {
+          const parsed = await response.json();
+          if (typeof parsed?.error === "string") {
+            message = parsed.error;
+          }
+        } catch {
+          // Fallback to generic message if response cannot be parsed.
+        }
+
+        throw new Error(message);
       }
 
-      return response.json()
-    }
-  })
+      return response.json();
+    },
+  });
 }
 
-export default useRegister
+export default useRegister;

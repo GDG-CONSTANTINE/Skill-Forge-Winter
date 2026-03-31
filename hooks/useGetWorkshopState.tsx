@@ -4,15 +4,11 @@ function useGetWorkshopState() {
   const { workshopsCount } = useWorkshopState();
 
   const getWorkshopState = (workshopId: string) => {
-    const targetWorkshop = workshopsCount.find((item: { workshopId: string; count: number }) => item.workshopId === workshopId)
-    // in case the workshop doesn't have any applying yet
-    if (!targetWorkshop)
-      return 0
+    const workshopCount = workshopsCount.find((item) => item.workshopId === workshopId);
+    return workshopCount?.count ?? 0;
+  };
 
-    return targetWorkshop.count
-  }
-
-  return { getWorkshopState, workshopsCount }
+  return { getWorkshopState, workshopsCount };
 }
 
-export default useGetWorkshopState
+export default useGetWorkshopState;

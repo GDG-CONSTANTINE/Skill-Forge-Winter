@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Cards from "@/components/layouts/cards";
 import Footer from "@/components/layouts/footer";
@@ -10,19 +10,18 @@ import { useWorkshopState } from "@/store/workshopStore";
 import { useEffect } from "react";
 
 export default function Home() {
-  // get workshops state
   const { fetchWorkshopsCount, isLoading } = useWorkshopState();
+
   useEffect(() => {
     fetchWorkshopsCount();
-  },[])
+  }, [fetchWorkshopsCount]);
 
   return (
     <PageWrapper>
       <HomeLayout>
         <Header />
-        {!isLoading
-        ? <Cards />
-        : <LoadingPlaceHolder />}
+        {/* <ContextStrip /> */}
+        {isLoading ? <LoadingPlaceHolder /> : <Cards />}
         <Footer />
       </HomeLayout>
     </PageWrapper>

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Build with AI Constantine 2026
 
-## Getting Started
+A mobile-first workshop registration platform for **Build with AI** by **GDG Constantine**.
 
-First, run the development server:
+## What this app includes
+
+- Build with AI-focused branding, copy, and event structure
+- Workshop explorer with track/level filters and search
+- Live seat availability with per-workshop capacities
+- Workshop detail dialog with agenda, outcomes, and prerequisites
+- Registration form with validation and MongoDB-backed persistence
+- Confirmation email flow with Discord community invite
+- Responsive layouts with distinct mobile and desktop experiences
+
+## Tech stack
+
+- Next.js 16 (App Router)
+- Tailwind CSS v4
+- Zustand (state)
+- React Query (mutations)
+- MongoDB
+- Nodemailer
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local`:
 
-## Learn More
+```bash
+MONGODB_URI=your_mongodb_connection_string
+SMTP_USER=your_smtp_email
+SMTP_PASS=your_smtp_app_password
+NEXT_PUBLIC_DISCORD_INVITE=https://discord.gg/your-invite
+```
 
-To learn more about Next.js, take a look at the following resources:
+Notes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- If `MONGODB_URI` is missing, workshop counts run in preview mode (empty counts).
+- Registration `POST /api/register` returns `503` until MongoDB is configured.
+- If SMTP variables are missing, registrations still work but email delivery is skipped.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Production checks
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```

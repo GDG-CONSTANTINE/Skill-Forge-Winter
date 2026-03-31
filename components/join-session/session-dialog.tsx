@@ -1,65 +1,74 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+"use client";
+
+import { useEffect } from "react";
+import { X } from "lucide-react";
+
+import WorkshopDetailContent from "@/components/workshops/workshop-detail-content";
 import { workshopType } from "@/types/workshop";
-import Header from "./header";
-import RegistrationForm from "./form";
-import { Button } from "../ui/button";
-import { hasSessionStarted } from "@/lib/helper";
-import useGetWorkshopState from "@/hooks/useGetWorkshopState";
 
 function SessionDialog({
-  children,
   session,
+  open,
+  onClose,
 }: {
-  children: React.ReactNode;
-  session: workshopType;
+  session: workshopType | null;
+  open: boolean;
+  onClose: () => void;
 }) {
-  const started = hasSessionStarted(session.date, session.time);
-  const { getWorkshopState } = useGetWorkshopState()
-  const workshopAvailable = session.location.toLowerCase().startsWith("online")
-    ? getWorkshopState(session.id) < 100
-    : getWorkshopState(session.id) < 25;
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose, open]);
+
+  if (!open || !session) {
+    return null;
+  }
+
+  const titleId = `workshop-dialog-title-${session.id}`;
 
   return (
-    <Dialog>
-      <DialogTrigger asChild className="w-full">
-        {children}
-      </DialogTrigger>
+    <div className="workshop-modal">
+      <button
+        type="button"
+        onClick={onClose}
+        className="workshop-modal-backdrop"
+        aria-label={`Close ${session.title} details`}
+      />
 
-      <DialogContent className="overflow-y-scroll rounded-md max-h-full">
-        <Header session={session} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="workshop-modal-panel"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="press-flat absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-[8px] border border-[#111111] bg-white text-[#151515]"
+          aria-label="Close dialog"
+        >
+          <X className="size-4" />
+        </button>
 
-        {(!started && workshopAvailable) ? (
-          <RegistrationForm workshop={session} />
-        ) : (
-          !started ? (
-            <div className="mt-6 space-y-4 text-center text-sm opacity-70">
-              <p>Registration is closed. This session is full.</p>
-            </div>
-          ) : (
-            <div className="mt-6 space-y-4 text-center text-sm opacity-70">
-              <p>Registration is closed. This session has already started.</p>
-
-              {session.workshopResourcesLink && (
-                <Button className="w-full">
-                  <a
-                    href={`/${session.workshopResourcesLink}`}
-                    download
-                    className=""
-                  >
-                    Download workshop resources
-                  </a>
-                </Button>
-              )}
-            </div>
-          )
-        )}
-      </DialogContent>
-
-    </Dialog>
+        <WorkshopDetailContent workshop={session} titleId={titleId} />
+      </div>
+    </div>
   );
 }
 

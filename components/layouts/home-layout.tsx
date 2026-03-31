@@ -1,11 +1,12 @@
 function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center grid-background">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center md:py-8 py-4 md:px-16 px-6 sm:items-start bg-[linear-gradient(30deg,#fff0cd_0%,#fbf7ee_35%,#fefaf0_65%,#ffffff_85%,#fff6df_100%)] shadow-lg ">
+    <div className="relative min-h-screen overflow-x-clip bg-[#f7f5ee] text-[#151515]">
+      <div className="app-canvas" />
+      <main className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-col px-4 pb-16 sm:px-6 md:px-8 lg:px-12">
         {children}
       </main>
-    </div >
-  )
+    </div>
+  );
 }
 
-export default HomeLayout
+export default HomeLayout;

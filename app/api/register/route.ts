@@ -1,68 +1,101 @@
 import { NextRequest, NextResponse } from "next/server";
+import { workshopIndex } from "@/data/workshops";
 import { connectToDatabase } from "@/lib/mongodb";
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const roleOptions = new Set(["Student", "Engineer", "Founder", "Designer", "Researcher"]);
+const experienceOptions = new Set(["Beginner", "Intermediate", "Advanced"]);
+
 async function POST(request: NextRequest) {
-  let client;
   try {
-    // Connect to MongoDB
-    client = await connectToDatabase();
-    if (client === null)
+    const client = await connectToDatabase();
+    if (!client) {
       return NextResponse.json(
-        { error: "Failed to connect to MongoDB" },
-        { status: 500 }
+        {
+          error:
+            "Registration backend is not configured yet. Add MONGODB_URI in .env.local and retry.",
+        },
+        { status: 503 }
       );
+    }
 
     const db = client.db("registrationsdb");
     const registrationsCollection = db.collection("registrations");
 
-    //* Parse JSON body
-    const data = await request.json();
-    //* check if there's place left in the workshop
-    const workshopJoiningCount = await registrationsCollection.countDocuments({
-      workshopId: data.workshopId,
-    });
+    const payload = await request.json();
 
-    // if (workshopJoiningCount >= 30) {
-    //   return NextResponse.json(
-    //     { error: "No more places left in the workshop" },
-    //     { status: 400 }
-    //   );
-    // }
+    const fullName = String(payload.fullName ?? "").trim();
+    const email = String(payload.email ?? "").trim().toLowerCase();
+    const city = String(payload.city ?? "").trim();
+    const role = String(payload.role ?? "").trim();
+    const experienceLevel = String(payload.experienceLevel ?? "").trim();
+    const workshopId = String(payload.workshopId ?? "").trim();
 
-    // Validate required fields
     if (
-      !data.fullname ||
-      data.fullname.length < 2 ||
-      !data.email ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || // Basic email regex
-      !data.phone ||
-      data.phone.length < 10 ||
-      !data.univ ||
-      data.univ.length < 2 ||
-      !data.prvExperience ||
-      data.prvExperience.length < 2
+      fullName.length < 2 ||
+      !emailRegex.test(email) ||
+      city.length < 2 ||
+      !roleOptions.has(role) ||
+      !experienceOptions.has(experienceLevel) ||
+      !workshopId
     ) {
       return NextResponse.json(
-        { error: "Invalid form data. Please check all fields." },
+        { error: "Invalid registration payload. Please review all fields." },
         { status: 400 }
       );
     }
 
-    // Prepare document data
-    const docData = {
-      ...data,
+    const workshop = workshopIndex.get(workshopId);
+
+    if (!workshop) {
+      return NextResponse.json(
+        { error: "Workshop not found." },
+        { status: 404 }
+      );
+    }
+
+    const alreadyRegistered = await registrationsCollection.findOne({
+      workshopId,
+      email,
+    });
+
+    if (alreadyRegistered) {
+      return NextResponse.json(
+        { error: "This email is already registered for the selected workshop." },
+        { status: 409 }
+      );
+    }
+
+    const workshopJoiningCount = await registrationsCollection.countDocuments({
+      workshopId,
+    });
+
+    if (workshopJoiningCount >= workshop.capacity) {
+      return NextResponse.json(
+        { error: "This workshop is already full." },
+        { status: 409 }
+      );
+    }
+
+    const document = {
+      fullName,
+      email,
+      city,
+      role,
+      experienceLevel,
+      workshopId,
+      workshopTitle: workshop.title,
+      workshopTopic: workshop.topic,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
 
-    // Insert new document
-    const result = await registrationsCollection.insertOne(docData);
-    const insertedId = result.insertedId.toString();
+    const result = await registrationsCollection.insertOne(document);
 
     return NextResponse.json(
       {
         success: true,
-        id: insertedId,
+        id: result.insertedId.toString(),
         message: "Registration created successfully",
       },
       { status: 201 }
@@ -70,36 +103,47 @@ async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Error creating registration:", error);
     return NextResponse.json(
-      { error: "Failed to create registration" },
-      { status: 500 }
+      { error: "Registration service is temporarily unavailable. Please try again in a moment." },
+      { status: 503 }
     );
   }
 }
 
-async function GET(request: NextRequest) {
-  let client;
+async function GET() {
   try {
-    // Connect to MongoDB
-    client = await connectToDatabase();
-    if (client === null)
+    const client = await connectToDatabase();
+    if (!client) {
       return NextResponse.json(
-        { error: "Failed to connect to MongoDB" },
-        { status: 500 }
+        {
+          success: true,
+          data: [],
+          message:
+            "Registration stats are temporarily unavailable. Returning empty counts for preview mode.",
+        },
+        { status: 200 }
       );
+    }
 
     const db = client.db("registrationsdb");
     const registrationsCollection = db.collection("registrations");
 
-    const countDocs = registrationsCollection.aggregate([
+    const aggregation = registrationsCollection.aggregate([
       {
         $group: {
           _id: "$workshopId",
           count: { $sum: 1 },
-          registrants: { $push: { fullname: "$fullname", email: "$email" } },
+          registrants: {
+            $push: {
+              fullName: "$fullName",
+              email: "$email",
+            },
+          },
         },
       },
       {
-        $sort: { count: -1 },
+        $sort: {
+          count: -1,
+        },
       },
       {
         $project: {
@@ -111,7 +155,8 @@ async function GET(request: NextRequest) {
       },
     ]);
 
-    const count = await countDocs.toArray();
+    const count = await aggregation.toArray();
+
     return NextResponse.json(
       {
         success: true,
@@ -123,8 +168,13 @@ async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error fetching registrations count:", error);
     return NextResponse.json(
-      { error: "Failed to fetch registration count" },
-      { status: 500 }
+      {
+        success: true,
+        data: [],
+        message:
+          "Registration stats are temporarily unavailable. Returning empty counts for preview mode.",
+      },
+      { status: 200 }
     );
   }
 }

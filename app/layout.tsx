@@ -1,97 +1,71 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import { Space_Grotesk, Sora, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const titleFont = Space_Grotesk({
+  variable: "--font-title",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const bodyFont = Sora({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const monoFont = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Skill Forge: Winter Code Camp | GDG Constantine",
+  metadataBase: new URL("https://build-with-ai-gdg.vercel.app"),
+  title: "Build with AI | GDG Constantine",
   description:
-    "Skill Forge Winter Code Camp - a two-week workshops series with hands-on sessions on SoCode and Google Meet organized by GDG Constantine.",
+    "Browse Build with AI workshops, check seat availability, and register with GDG Constantine.",
   keywords: [
-    "Skill Forge",
-    "Winter Code Camp",
+    "Build with AI",
+    "Google Developer Groups",
     "GDG Constantine",
+    "Gemini API",
+    "Vertex AI",
+    "Google AI Studio",
+    "agentic systems",
     "workshops",
-    "SoCode",
-    "Google Meet",
-    "coding",
-    "web development",
-    "programming",
-    "technology",
-    "developer community",
-    "learning",
-    "software development",
-    "tech events",
-    "coding bootcamp",
-    "online workshops",
-    "developer workshops",
-    "coding sessions",
-    "tech education",
-    "programming tutorials",
-    "git",
-    "GitHub",
-    "JavaScript",
-    "Python",
-    "HTML",
-    "CSS",
-    "React",
-    "Node.js",
-    "frontend development",
-    "backend development",
-    "full-stack development",
-    "open source",
-    "collaboration",
-    "networking",
-    "skill building",
-    "career development",
-    "tech skills",
-    "software engineering",
-    "app development",
-    "web apps",
-    "mobile development",
-    "cloud computing",
-    "APIs",
-    "data structures",
-    "algorithms",
-    "debugging",
-    "version control",
-    "team projects",
-    "coding challenges",
-    "hackathons",
-    "tech talks",
-    "developer resources",
+    "AI community",
+    "Algeria tech events",
   ],
-  authors: [{ name: "GDG Constantine", url: "https://gdg.community.dev/constantine" }],
+  authors: [
+    {
+      name: "GDG Constantine",
+      url: "https://gdg.community.dev/constantine",
+    },
+  ],
   openGraph: {
-    title: "Skill Forge: Winter Code Camp | GDG Constantine",
+    type: "website",
+    title: "Build with AI | GDG Constantine",
     description:
-      "Two-week workshops series with sessions on SoCode and Google Meet by GDG Constantine.",
+      "Hands-on AI workshops with guided registration for the GDG Constantine community.",
+    siteName: "Build with AI Constantine",
+    locale: "en_US",
     url: "/",
-    siteName: "Skill Forge: Winter Code Camp",
     images: [
       {
-        url: "/og-image.png",
-        alt: "Skill Forge Winter Code Camp, GDG Constantine",
+        url: "/icon-logo.svg",
+        width: 512,
+        height: 512,
+        alt: "Build with AI GDG Constantine",
       },
     ],
-    locale: "en_US",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Skill Forge: Winter Code Camp",
+    title: "Build with AI | GDG Constantine",
     description:
-      "Two-week workshops series with sessions on SoCode and Google Meet by GDG Constantine.",
-    images: ["/og-image.png"],
+      "Join AI workshops by GDG Constantine and continue the journey in Discord.",
+    images: ["/icon-logo.svg"],
   },
   icons: {
     icon: "/icon-logo.svg",
@@ -107,9 +81,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${montserrat.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${titleFont.variable} ${bodyFont.variable} ${monoFont.variable} antialiased`}>
         {children}
       </body>
     </html>

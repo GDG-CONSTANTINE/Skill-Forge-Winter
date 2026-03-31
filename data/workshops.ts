@@ -1,112 +1,230 @@
 import { workshopType } from "@/types/workshop";
-import gitGithub from "@/assets/git-github.svg";
-import modernBackend from "@/assets/modern-backend.svg";
-import aiCompanion from "@/assets/ai-companion.svg";
-import reactGsap from "@/assets/react-gsap.svg";
-import explainableAi from "@/assets/explainableAi.svg";
-import BuildSmartAgents from "@/assets/BuildSmartAgents.svg";
-import abdeldjallil from "@/assets/abd-eldjallil.jpg";
-import mouad from "@/assets/mouad.jpg";
-import gbemisola from "@/assets/gbemisola.jpg";
-import asma from "@/assets/asma.jpeg";
-import amel from "@/assets/amel.jpg";
-import pic from "@/assets/pic.png";
+import fallbackAvatar from "@/assets/pic.png";
 
-const data: workshopType[] = [
+export const BUILD_WITH_AI_EVENT = {
+  name: "Build with AI Constantine",
+  chapter: "Google Developer Groups Constantine",
+  dateRange: "Schedule to be announced",
+  venue: "Online sessions",
+  city: "Constantine",
+  discordInvite:
+    process.env.NEXT_PUBLIC_DISCORD_INVITE ?? "https://discord.gg/gdg",
+  callToAction: "Build practical AI projects with GDG community Members and Google Developers Experts.",
+};
+
+const workshops: workshopType[] = [
   {
-    id: "workshop-4",
-    title: "Build Your First AI Companion",
+    id: "gemini-studio-bootcamp",
+    slug: "gemini-studio-bootcamp",
+    title: "Gemini API Bootcamp",
+    subtitle: "From prompt ideas to production-ready flows",
     description:
-      "Go beyond basic chatbots and build your first interactive AI companion with personality, real-time web access, and lip-synced speech using Google Gemini CLI and Python (ADK).",
-    date: "2026-01-03",
-    time: "8:00 PM - 9:30 PM",
-    location: "Online, Google Meet",
-    logo: aiCompanion,
-    instructor: {
-      name: "Gbemisola Esho",
-      bio: "Founder Connectobridge | Cloud Security Engineer | Google Developer Expert Cloud (GDE)",
-      photo: gbemisola,
-    },
-    meetingLink: "https://meet.google.com/nme-xngb-ktq",
-  },
-  {
-    id: "workshop-1",
-    title: "Git and GitHub",
-    description:
-      "Learn the fundamentals of version control using Git and GitHub, including branching, merging, and collaboration workflows.",
-    date: "2025-12-29",
-    time: "1:00 PM - 2:30 PM",
-    location: "Socode School, Constantine",
-    logo: gitGithub,
-    instructor: {
-      name: "Abd eldjallil Meskali",
-      bio: "Web Developer | UI/UX Designer",
-      photo: abdeldjallil,
-    },
-    workshopResourcesLink: "git-workshop.rar",
-  },
-  {
-    id: "workshop-2",
-    title: "How Modern Backends work, Design to Production",
-    description:
-      "This workshop gives a clear, practical overview of how modern backend systems work from designing APIs to running them in production using Node.js. Participants will explore backend architecture, understand Node.js and Express.js, build CRUD flows, and learn the basics of deployment.",
-    date: "2025-12-30",
-    time: "2:00 PM - 4:00 PM",
-    location: "Socode School, Constantine",
-    logo: modernBackend,
-    instructor: {
-      name: "Mouad Amireche",
-      bio: "Back-end Developer",
-      photo: mouad,
-    },
-  },
-  {
-    id: "workshop-3",
-    title: "Animating the Web: A Hands-on React + GSAP",
-    description:
-      "Learn the fundamentals of React and GSAP to build dynamic, animated user interfaces. Create smooth load and scroll-based animations while understanding how logic and motion work together.",
-    date: "2025-12-31",
-    time: "1:00 PM - 3:00 PM",
-    location: "Socode School, Constantine",
-    logo: reactGsap,
-    instructor: {
-      name: "Abd eldjallil Meskali",
-      bio: "Web Developer | UI/UX Designer",
-      photo: abdeldjallil,
-    },
-    workshopResourcesLink: "gsap-react-workshop.rar",
-  },
-  {
-    id: "workshop-6",
-    title: "Explainable AI in Healthcare",
-    description:
-      "A concise introduction to Explainable AI (XAI) for healthcare: why explainability matters, key techniques like Grad-CAM and feature attribution, and practical medical imaging examples to improve transparency and clinical trust.",
-    date: "2025-12-31",
-    time: "19:00 - 20:30",
-    location: "Online",
-    logo: explainableAi,
+      "Design and evaluate prompt workflows with Gemini, then wire them into a polished web experience with streaming responses, guardrails, and fallback logic.",
+    topic: "Gemini",
+    format: "Online",
+    startAt: null,
+    endAt: null,
+    location: "Online session",
+    capacity: 90,
+    discordInvite: BUILD_WITH_AI_EVENT.discordInvite,
+    tags: ["Gemini API", "Prompt Engineering", "Evaluation"],
+    agenda: [
+      "Prompt design patterns that reduce hallucinations",
+      "Streaming completions with Next.js",
+      "Evaluation checklist before shipping",
+    ],
+    outcomes: [
+      "A reusable prompt + response architecture",
+      "Hands-on Gemini integration starter",
+      "Quality checklist for real-world launch",
+    ],
+    prerequisites: [
+      "Basic JavaScript",
+      "Laptop with Node.js installed",
+      "Google account for AI Studio",
+    ],
     instructor: {
       name: "Asma Merabet",
-      bio: "Backend and AI engineer at deepminds, AI researcher, PhD student, GDE in AI, GDG Setif Organizer",
-      photo: asma,
+      role: "AI Engineer & Google Developer Expert in AI",
+      photo: fallbackAvatar,
+      bio: "AI researcher and engineering mentor focused on practical, explainable systems.",
+      socialUrl: "https://gdg.community.dev/u/m6gcga/",
     },
   },
   {
-    id: "workshop-7",
-    title: "How to Build Smart Agents with Google Agents Development Kit - ADK",
+    id: "adk-multi-agent-lab",
+    slug: "adk-multi-agent-lab",
+    title: "Agentic Systems with ADK",
+    subtitle: "Build multi-agent assistants that can plan and execute",
     description:
-      "Have you ever wondered how smart agents are transforming our digital interactions every day? Join us for another eye-opening online workshop as part of our Skill Forge: Winter Code Camp, where you will learn how to transition from monolithic AI prompts to modular multi-agent systems using Google’s Agent Development Kit (ADK).",
-    date: "2026-1-2",
-    time: "20:00 - 21:30",
-    location: "Online",
-    logo: BuildSmartAgents,
+      "Move beyond single prompts by orchestrating specialized agents for research, decision-making, and execution with Google's Agent Development Kit.",
+    topic: "Agents",
+    format: "Online",
+    startAt: null,
+    endAt: null,
+    location: "Online session",
+    capacity: 70,
+    discordInvite: BUILD_WITH_AI_EVENT.discordInvite,
+    tags: ["ADK", "Multi-agent", "Tooling"],
+    agenda: [
+      "Agent roles and memory strategy",
+      "Tool calling and orchestration",
+      "Observability and debugging tactics",
+    ],
+    outcomes: [
+      "A modular multi-agent project skeleton",
+      "Execution tracing and debugging workflow",
+      "Best practices for agent reliability",
+    ],
+    prerequisites: [
+      "Python basics",
+      "Familiarity with APIs",
+      "A GitHub account",
+    ],
     instructor: {
       name: "Amel Sellami",
-      bio: "Research Engineer at InstaDeep, & Google Developer Expert in ML",
-      photo: amel,
+      role: "Research Engineer, InstaDeep · GDE in ML",
+      photo: fallbackAvatar,
+      bio: "Builds production ML systems and mentors teams on agent architecture.",
+      socialUrl: "https://gdg.community.dev/u/mbdypt/",
     },
-    meetingLink: "https://meet.google.com/nme-xngb-ktq",
+  },
+  {
+    id: "vertex-rag-in-practice",
+    slug: "vertex-rag-in-practice",
+    title: "Vertex AI RAG in Practice",
+    subtitle: "Grounded generation with your own knowledge base",
+    description:
+      "Create a retrieval-augmented generation pipeline with embeddings, chunking strategy, and evaluation metrics to keep answers trustworthy.",
+    topic: "Cloud",
+    format: "Online",
+    startAt: null,
+    endAt: null,
+    location: "Online session",
+    capacity: 180,
+    discordInvite: BUILD_WITH_AI_EVENT.discordInvite,
+    tags: ["Vertex AI", "RAG", "Embeddings"],
+    agenda: [
+      "Data preparation and chunking strategy",
+      "Embedding + vector retrieval pipeline",
+      "Grounded answer evaluation",
+    ],
+    outcomes: [
+      "End-to-end RAG architecture",
+      "Metrics to measure relevance and faithfulness",
+      "Production checklist for cloud deployment",
+    ],
+    prerequisites: ["Google Cloud account", "Backend basics", "Laptop"],
+    instructor: {
+      name: "Gbemisola Esho",
+      role: "Cloud Security Engineer · Google Developer Expert",
+      photo: fallbackAvatar,
+      bio: "Helps teams deploy secure and scalable cloud-native AI applications.",
+      socialUrl: "https://gdg.community.dev/u/m9qzg6/",
+    },
+  },
+  {
+    id: "firebase-ai-starter-kit",
+    slug: "firebase-ai-starter-kit",
+    title: "Firebase AI App Sprint",
+    subtitle: "Ship fast with GenAI features and auth",
+    description:
+      "Prototype an AI-powered app end-to-end with Firebase Auth, Firestore, and serverless functions, then instrument it for analytics.",
+    topic: "Apps",
+    format: "Online",
+    startAt: null,
+    endAt: null,
+    location: "Online session",
+    capacity: 60,
+    discordInvite: BUILD_WITH_AI_EVENT.discordInvite,
+    tags: ["Firebase", "Auth", "Firestore"],
+    agenda: [
+      "Architecture for AI-first apps",
+      "Authentication and role-aware access",
+      "Deploying and monitoring usage",
+    ],
+    outcomes: [
+      "A deployable Firebase app template",
+      "Secure auth + data access patterns",
+      "Usage tracking baseline",
+    ],
+    prerequisites: ["JavaScript basics", "Firebase account", "Laptop"],
+    instructor: {
+      name: "Mouad Amireche",
+      role: "Backend Engineer",
+      photo: fallbackAvatar,
+      bio: "Designs reliable backend systems and teaches practical architecture patterns.",
+    },
+  },
+  {
+    id: "responsible-ai-playbook",
+    slug: "responsible-ai-playbook",
+    title: "Responsible AI Playbook",
+    subtitle: "Safety, bias, and explainability for real products",
+    description:
+      "Implement practical safeguards around model behavior, evaluate fairness risks, and set up human-in-the-loop review before release.",
+    topic: "Responsible AI",
+    format: "Online",
+    startAt: null,
+    endAt: null,
+    location: "Online session",
+    capacity: 110,
+    discordInvite: BUILD_WITH_AI_EVENT.discordInvite,
+    tags: ["Safety", "Evaluation", "Governance"],
+    agenda: [
+      "Risk framing and threat modeling",
+      "Bias and fairness evaluation",
+      "Human review and escalation policy",
+    ],
+    outcomes: [
+      "Responsible AI checklist",
+      "Policy-ready evaluation notes",
+      "Workflow for continuous monitoring",
+    ],
+    prerequisites: ["No advanced math required", "Interest in AI governance"],
+    instructor: {
+      name: "Abd eldjallil Meskali",
+      role: "Product Engineer & Community Organizer",
+      photo: fallbackAvatar,
+      bio: "Bridges product design and engineering execution for community-driven tech events.",
+    },
+  },
+  {
+    id: "community-demo-day",
+    slug: "community-demo-day",
+    title: "Build with AI Demo Day",
+    subtitle: "Present what you built and get expert feedback",
+    description:
+      "Showcase projects, pitch improvements, and get actionable feedback from mentors on technical quality, user experience, and launch strategy.",
+    topic: "Apps",
+    format: "Online",
+    startAt: null,
+    endAt: null,
+    location: "Online session",
+    capacity: 150,
+    discordInvite: BUILD_WITH_AI_EVENT.discordInvite,
+    tags: ["Showcase", "Feedback", "Community"],
+    agenda: [
+      "Lightning demos",
+      "Mentor feedback rounds",
+      "Roadmap planning for next milestone",
+    ],
+    outcomes: [
+      "Structured feedback on your project",
+      "A clear post-event roadmap",
+      "Connections with contributors and mentors",
+    ],
+    prerequisites: ["An MVP or prototype", "2-minute demo script"],
+    instructor: {
+      name: "Build with AI Mentors Panel",
+      role: "GDG Leads, GDEs, and Industry Practitioners",
+      photo: fallbackAvatar,
+      bio: "A mixed panel focused on helping participants ship practical AI products.",
+    },
   },
 ];
 
-export default data;
+export const workshopIndex = new Map(workshops.map((workshop) => [workshop.id, workshop]));
+export const workshopSlugIndex = new Map(workshops.map((workshop) => [workshop.slug, workshop]));
+
+export default workshops;
